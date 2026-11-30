@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
+  <meta name="description" content="Turn a vendor certificate of insurance spreadsheet into a prioritized renewal list and calendar reminders. Free, private, and runs in your browser.">
+  <link rel="canonical" href="https://mabumallouh.github.io/small-ops-bench/renewal-calendar/">
+  <title>Vendor COI Renewal Calendar | Small Ops Bench</title>
+  <link rel="stylesheet" href="renewal.css">
+  <script type="module" src="app.mjs"></script>
+</head>
+<body>
+  <a class="skip" href="#workspace">Skip to the tool</a>
+  <header class="top">
+    <div class="wrap top-inner">
+      <a class="brand" href="../"><span class="brand-mark" aria-hidden="true">↗</span> Small Ops Bench</a>
+      <a href="#guide">Format &amp; limits</a>
+    </div>
+  </header>
+  <main>
+    <section class="hero wrap" aria-labelledby="page-title">
+      <div>
+        <p class="eyebrow">VENDOR OPERATIONS / FREE BROWSER TOOL</p>
+        <h1 id="page-title">Vendor COI<br>Renewal Calendar</h1>
+        <p class="lede">See which vendor certificates of insurance need attention, then put the follow-ups on the calendar your team already uses.</p>
+        <div class="actions"><a class="button primary" href="#workspace">Review a CSV <span aria-hidden="true">↓</span></a><a href="template.csv" download>Download CSV template</a></div>
+      </div>
+      <aside class="workflow" aria-label="Workflow summary">
+        <p class="eyebrow">THE WORKFLOW</p>
+        <ol>
+          <li><span>01</span><div><strong>Bring your spreadsheet</strong><small>Vendor and expiry date are all you need.</small></div></li>
+          <li><span>02</span><div><strong>Review the follow-up queue</strong><small>Find missing dates, overdue rows and upcoming renewals.</small></div></li>
+          <li><span>03</span><div><strong>Download calendar events</strong><small>Import expiry dates and advance reminders from one .ics file.</small></div></li>
+        </ol>
+        <p class="privacy"><span aria-hidden="true"></span> No uploads, accounts, or tracking.</p>
+      </aside>
+    </section>
+
+    <section class="wrap workspace" id="workspace" aria-labelledby="workspace-title">
+      <div class="section-heading">
+        <p class="eyebrow">RENEWAL WORKSPACE</p>
+        <h2 id="workspace-title">Review your expiry dates</h2>
+        <p>For small property teams, venue operators, and recurring event organizers who keep vendor records in a spreadsheet.</p>
+      </div>
+      <noscript><p class="notice">Enable JavaScript to analyze CSV files locally. The template is available without JavaScript.</p></noscript>
+      <form class="input-panel" autocomplete="off" id="csv-form">
+        <div class="input-heading">
+          <label for="csv">Paste your vendor CSV</label>
+          <button type="button" class="link-button" id="sample">Load example</button>
+        </div>
+        <textarea id="csv" rows="6" spellcheck="false" autocomplete="off" autocapitalize="off" aria-describedby="format-hint" placeholder="vendor,expires_on,site,coverage"></textarea>
+        <p class="hint" id="format-hint">UTF-8, comma-separated, up to 1 MiB and 1,000 data rows. Required headers: <code>vendor</code>, <code>expires_on</code> (YYYY-MM-DD). Optional: <code>site</code>, <code>coverage</code>.</p>
+        <div class="settings">
+          <div class="file-field">
+            <label for="file">Or choose a CSV file</label>
+            <input id="file" type="file" accept=".csv,text/csv">
+          </div>
+          <fieldset>
+            <legend>Reminder events before expiry</legend>
+            <div class="choices">
+              <label><input type="checkbox" name="lead" value="30" checked> 30 days</label>
+              <label><input type="checkbox" name="lead" value="14" checked> 14 days</label>
+              <label><input type="checkbox" name="lead" value="7" checked> 7 days</label>
+            </div>
+          </fieldset>
+        </div>
+        <div class="actions">
+          <button type="submit" class="primary" id="analyze" disabled>Analyze expiries</button>
+          <button type="button" class="secondary" id="clear">Clear</button>
+        </div>
+        <p id="status" class="notice" role="status" aria-live="polite"></p>
+      </form>
+
+      <div id="results" class="results" hidden>
+        <div class="results-head">
+          <div><h3 id="queue-title" tabindex="-1">Renewal queue</h3><p id="summary" class="hint"></p></div>
+          <div class="actions">
+            <button type="button" class="secondary" id="download-review">Download review CSV</button>
+            <button type="button" class="primary" id="download-calendar">Download calendar (.ics)</button>
+          </div>
+        </div>
+        <div class="counts" id="counts"></div>
+        <p id="calendar-summary" class="hint" aria-live="polite"></p>
+        <p id="export-status" class="notice" role="status"></p>
+        <div class="table-controls">
+          <label for="filter">Show <select id="filter"><option value="all">All statuses</option></select></label>
+          <div class="pagination">
+            <button type="button" class="secondary" id="previous">Previous</button>
+            <span id="range" class="hint" aria-live="polite"></span>
+            <button type="button" class="secondary" id="next">Next</button>
+          </div>
+        </div>
+        <div class="table-scroll" tabindex="0" role="region" aria-labelledby="queue-title">
+          <table aria-describedby="summary">
+            <thead><tr><th scope="col">CSV line</th><th scope="col">Vendor / scope</th><th scope="col">Expiry date</th><th scope="col">Days left</th><th scope="col">Status and next step</th></tr></thead>
+            <tbody id="rows"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="wrap guide" id="guide" aria-labelledby="guide-title">
+      <p class="eyebrow">FIELD GUIDE</p>
+      <h2 id="guide-title">From spreadsheet to calendar</h2>
+      <div class="guide-grid">
+        <article class="guide-card">
+          <h3>Prepare the source file</h3>
+          <p>Use one current row per vendor, site and coverage. List the expiry date shown on the certificate, in YYYY-MM-DD. Leave a missing date blank so the row appears under Needs fixes. Use different site or coverage labels when records for the same vendor need separate tracking. Keep prior terms in a separate sheet.</p>
+          <p>Matching rows (ignoring case, spacing and Unicode presentation differences) with identical dates are deduplicated; conflicting dates for the same vendor, site and coverage are held for correction. Extra columns are ignored. Vendor, site and coverage each allow up to 160 characters.</p>
+        </article>
+        <article class="guide-card">
+          <h3>Import into a dedicated calendar</h3>
+          <p>Create a separate calendar, then use its file import to add the .ics. The expiry and each selected reminder are separate all-day events; dates before today are skipped. The review uses your device’s current local date. Your calendar controls notifications.</p>
+          <p>Downloads are snapshots. Identical records have stable event IDs, but calendar apps can duplicate imports or keep stale events. To refresh, clear the previously imported events in the dedicated calendar, then import the new file if there are events to export.</p>
+        </article>
+        <article class="guide-card">
+          <h3>Know what leaves your device</h3>
+          <p>The tool processes the CSV in this tab, with no server upload, analytics, or app storage. Your review CSV and calendar files include vendor names and scope; importing them into a shared or cloud calendar makes that data available according to its sharing settings.</p>
+          <p>This is date tracking. It does not read PDFs, check endorsements, verify insurance or send email. Confirm actual coverage and any time-of-day cutoff with the appropriate source before you rely on it.</p>
+        </article>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap footer"><a class="brand" href="../">Small Ops Bench</a><p>Practical browser tools for small operations teams.</p></footer>
+</body>
+</html>

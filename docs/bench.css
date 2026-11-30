@@ -5,6 +5,7 @@ main { max-width: 70rem; margin: auto; padding: 2rem clamp(1rem, 3vw, 2rem); }
 header { padding: clamp(1.3rem, 5vw, 3.5rem); background: #143b33; color: #fff; border-radius: 1rem; }
 header p { max-width: 44rem; margin-bottom: 0; }
 .eyebrow { color: #d3ef9b; font-size: .85rem; font-weight: 750; letter-spacing: .13em; margin: 0; }
+.eyebrow a { color: inherit; }
 h1 { margin: .25rem 0; font-size: clamp(2rem, 6vw, 4rem); line-height: 1.08; letter-spacing: -.04em; }
 h2, h3 { margin: 0; line-height: 1.2; }
 nav, .actions, .controls { display: flex; flex-wrap: wrap; align-items: end; gap: .75rem; }

@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="description" content="Three private, browser-based CSV checks for small service businesses: software seats, retainer margins and recurring charges.">
+  <link rel="canonical" href="https://mabumallouh.github.io/small-ops-bench/finance/">
+  <title>Small Ops Bench — three local-first finance checks</title>
+  <link rel="stylesheet" href="../bench.css">
+  <script type="module" src="../app.mjs"></script>
+</head>
+<body>
+  <main>
+    <header>
+      <p class="eyebrow"><a href="../">SMALL OPS BENCH / ALL TOOLS</a></p>
+      <h1>Find where the money leaks.</h1>
+      <p>Three spreadsheet checks for agencies and small service businesses. Your CSV stays in this browser. No accounts, tracking, or uploads.</p>
+    </header>
+    <nav aria-label="Finance tools">
+      <a href="#seats">Seat Sweep</a>
+      <a href="#margin">Retainer Margin</a>
+      <a href="#drift">Recurring Charge Drift</a>
+    </nav>
+    <section aria-labelledby="tool-title">
+      <div class="intro">
+        <h2 id="tool-title"></h2>
+        <p id="tool-detail"></p>
+        <p id="tool-assumptions"></p>
+      </div>
+      <form>
+        <label for="input">Paste a CSV with these columns:</label>
+        <code id="headers"></code>
+        <textarea id="input" rows="8" autocomplete="off" spellcheck="false" required></textarea>
+        <div class="controls">
+          <label for="file">Or choose a CSV file <input id="file" type="file" accept=".csv,text/csv"></label>
+          <label id="option-label" for="option"><span id="option-text"></span>
+            <input id="option" type="number" min="0" max="100" step="0.01">
+          </label>
+        </div>
+        <div class="actions">
+          <button type="submit">Analyze</button>
+          <button type="button" class="secondary" id="sample">Load example</button>
+          <button type="button" class="secondary" id="template">Download template</button>
+          <button type="button" class="secondary" id="clear">Clear</button>
+        </div>
+      </form>
+      <p id="status" role="status" aria-live="polite"></p>
+      <div id="results" hidden>
+        <h3 id="result-title">Review results</h3>
+        <dl id="metrics"></dl>
+        <div class="table-wrap" role="region" aria-labelledby="result-title" tabindex="0">
+          <table><thead><tr id="columns"></tr></thead><tbody id="rows"></tbody></table>
+        </div>
+        <div class="actions">
+          <button type="button" id="export">Download review CSV</button>
+          <button type="button" class="secondary" id="aggregate">Download aggregate JSON</button>
+        </div>
+        <p class="hint">The review CSV includes row names. Aggregate JSON includes totals only; totals can still be commercially sensitive.</p>
+      </div>
+    </section>
+    <footer>All amounts are USD. Export before closing or switching tools if you want to keep a result.</footer>
+    <noscript>These tools require JavaScript to analyze CSV files locally.</noscript>
+  </main>
+</body>
+</html>

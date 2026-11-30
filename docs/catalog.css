@@ -1,0 +1,53 @@
+:root { color-scheme: light; font-family: system-ui, -apple-system, sans-serif; color: #142a29; background: #f7f8f3; line-height: 1.5; }
+* { box-sizing: border-box; }
+body { margin: 0; }
+a { color: inherit; }
+a:focus-visible { outline: 3px solid #bd5a29; outline-offset: 4px; }
+.wrap { width: min(1120px, calc(100% - 2.5rem)); margin-inline: auto; }
+.top, .hero { background: #101f20; color: #edf4ed; }
+.top { border-bottom: 1px solid #233b3a; }
+.top-inner, .foot { display: flex; justify-content: space-between; align-items: center; gap: 1rem; }
+.top-inner { min-height: 72px; }
+.wordmark, .top-link { text-decoration: none; font-weight: 700; }
+.wordmark { display: inline-flex; gap: .65rem; align-items: center; }
+.mark { display: grid; place-items: center; width: 31px; height: 31px; border-radius: .55rem; background: #cdefa2; color: #101f20; font-size: .85rem; }
+.top-link { font-size: .86rem; color: #c9dcca; }
+.top-link span, .primary span { margin-left: .35rem; }
+.hero { background: radial-gradient(ellipse at 86% 60%, #22403c, #101f20 65%); }
+.hero-inner { display: grid; align-items: center; grid-template-columns: 1.4fr 1fr; gap: clamp(2rem, 7vw, 6rem); padding-block: clamp(3rem, 9vw, 7rem); }
+.label { color: #476558; font-size: .74rem; font-weight: 800; letter-spacing: .12em; margin: 0; }
+.hero .label { color: #cdefa2; }
+.hero .label span { display: inline-block; width: .5rem; height: .5rem; background: currentColor; border-radius: 50%; margin-right: .25rem; }
+h1, h2, h3 { margin: 0; line-height: 1.08; letter-spacing: -.035em; }
+h1 { margin-top: .75rem; font-size: clamp(2.65rem, 6.7vw, 5.7rem); }
+.subtitle { color: #c9dcca; max-width: 37rem; margin-block: 1.4rem; font-size: clamp(1rem, 2vw, 1.2rem); }
+.primary { display: inline-block; padding: .75rem 1rem; border-radius: .55rem; color: #132821; background: #cdefa2; font-weight: 750; font-size: .9rem; text-decoration: none; }
+.primary:hover, .wordmark:hover, .top-link:hover { filter: brightness(1.13); }
+.preview { color: #e7f2e7; background: #172d2c; border: 1px solid #3b5c53; border-radius: 1rem; padding: clamp(1.15rem, 3vw, 1.8rem); box-shadow: 0 25px 65px #09181875; }
+.preview p, .preview-foot { color: #accab4; font-size: .69rem; font-weight: 800; letter-spacing: .1em; margin: 0; }
+.preview ol { list-style: none; margin: .85rem 0 1.2rem; padding: 0; }
+.preview li { padding: .68rem 0; border-top: 1px solid #3b5c53; font-weight: 650; }
+.preview li span { color: #cdefa2; font: .8rem ui-monospace, monospace; margin-right: .6rem; }
+.preview-foot span { color: #cdefa2; }
+.catalog { padding-block: 3.5rem 1.75rem; }
+.section-title { display: flex; align-items: end; justify-content: space-between; gap: 1rem; margin-bottom: 1.3rem; }
+.section-title h2 { font-size: clamp(1.85rem, 4vw, 3rem); margin-top: .35rem; }
+.section-title > p { color: #476558; margin: 0; }
+.cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; }
+.card { display: flex; flex-direction: column; min-width: 0; padding: 1.35rem; background: #fff; border: 1px solid #d3ded5; border-radius: .85rem; border-top: 5px solid var(--card-color); }
+.payout { --card-color: #3b8270; } .renewals { --card-color: #a26d37; } .print { --card-color: #6960a3; }
+.card h3 { font-size: clamp(1.28rem, 2vw, 1.65rem); }
+.category { color: #476558; font-size: .7rem; font-weight: 800; letter-spacing: .09em; margin: 0 0 .75rem; }
+.card p:not(.category) { color: #36534a; flex: 1; }
+.card a { align-self: flex-start; font-size: .9rem; font-weight: 750; text-decoration-thickness: 1px; text-underline-offset: .22em; }
+.card a:hover { color: #4a755c; }
+.related { display: flex; justify-content: space-between; align-items: center; padding: 1.15rem 1.35rem; margin-top: 1rem; border-radius: .85rem; background: #e8eee6; gap: 1rem; }
+.related p { margin: .25rem 0 0; color: #476558; }
+.related ul { list-style: none; display: flex; flex-wrap: wrap; gap: .5rem 1rem; margin: 0; padding: 0; font-size: .88rem; font-weight: 650; }
+.foot { border-top: 1px solid #d3ded5; color: #476558; font-size: .83rem; padding-block: 1rem 2rem; }
+.foot span:first-child { font-weight: 750; }
+@media (max-width: 760px) {
+  .hero-inner, .cards { grid-template-columns: 1fr; }
+  .section-title, .related, .foot { flex-wrap: wrap; }
+  .preview { max-width: 28rem; }
+}

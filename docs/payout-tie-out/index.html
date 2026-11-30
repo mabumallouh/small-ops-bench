@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="description" content="Tie Stripe automatic payouts to bank deposits and export a close workpaper. A free, private browser tool for itemized Stripe payout CSVs.">
+  <link rel="canonical" href="https://mabumallouh.github.io/small-ops-bench/payout-tie-out/">
+  <title>Stripe Payout Tie-Out · Small Ops Bench</title>
+  <link rel="stylesheet" href="payout.css">
+  <script type="module" src="app.mjs"></script>
+</head>
+<body>
+  <a class="skip" href="#workspace">Skip to the tool</a>
+  <header class="top">
+    <div class="shell top-inner">
+      <a class="brand" href="../"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span> Small Ops Bench</a>
+      <nav aria-label="Page"><a href="#guide">CSV guide</a><a href="#workspace">Open the tool <span aria-hidden="true">↘</span></a></nav>
+    </div>
+  </header>
+  <main>
+    <section class="hero shell" aria-labelledby="page-title">
+      <div>
+        <p class="eyebrow"><span></span> MONTH-END CLOSE / STRIPE</p>
+        <h1 id="page-title">Stripe payout<br class="desktop-break"> tie-out<span>.</span></h1>
+        <p class="lede">See what makes up each automatic payout, compare it with the deposit on your bank statement, and export a workpaper for close.</p>
+        <div class="hero-actions"><a class="button primary" href="#workspace">Start a tie-out <span aria-hidden="true">↓</span></a><a class="text-link" href="#guide">See supported CSVs</a></div>
+        <p class="privacy"><span aria-hidden="true">●</span> Files stay in this tab. No sign-in or uploads.</p>
+      </div>
+      <div class="preview">
+        <div class="preview-head"><div><p class="eyebrow">EXAMPLE WORKPAPER</p><p class="preview-title">Automatic payout</p></div><span class="badge good">Tied out</span></div>
+        <dl class="preview-amounts">
+          <div><dt>Charges</dt><dd>250.00</dd></div>
+          <div><dt>Refunds</dt><dd>−25.00</dd></div>
+          <div><dt>Fees paid</dt><dd>−7.85</dd></div>
+          <div class="preview-net"><dt>Stripe net <small>USD</small></dt><dd>217.15</dd></div>
+          <div><dt>Bank deposit</dt><dd>217.15</dd></div>
+        </dl>
+        <div class="preview-foot"><span>Bank minus Stripe net</span><strong>0.00 USD</strong></div>
+      </div>
+    </section>
+
+    <div class="workspace-bg">
+      <section id="workspace" class="shell workspace" aria-labelledby="workspace-title">
+        <div class="section-head"><div><p class="eyebrow">LOCAL WORKSPACE</p><h2 id="workspace-title">Run a payout tie-out</h2></div><button id="example" class="button secondary" type="button">Try sample data</button></div>
+        <p class="section-intro">Start with Stripe. Add bank evidence when you’re ready to compare actual deposits.</p>
+        <noscript><p class="notice error">Enable JavaScript to run this check in your browser.</p></noscript>
+        <form id="inputs" autocomplete="off">
+          <div class="input-grid">
+            <div class="input-card">
+              <span class="step">01</span>
+              <label for="stripe-file">Stripe itemized CSV</label>
+              <p id="stripe-hint">Download <strong>Itemized</strong> from Stripe’s <strong>Payout reconciliation</strong> section. Include the full batch for each payout.</p>
+              <input id="stripe-file" type="file" accept=".csv,text/csv" aria-describedby="stripe-hint">
+              <p class="file-info" id="stripe-selection"></p>
+              <button id="stripe-sample" class="link-button" type="button">Download sample Stripe CSV</button>
+            </div>
+            <div class="input-card">
+              <span class="step">02 / OPTIONAL</span>
+              <label for="bank-file">Bank evidence CSV</label>
+              <p id="bank-hint">Use the template or a worksheet from your Stripe-only run. Enter one confirmed deposit per payout ID.</p>
+              <input id="bank-file" type="file" accept=".csv,text/csv" aria-describedby="bank-hint">
+              <p class="file-info" id="bank-selection"></p>
+              <div class="inline-links"><button id="bank-template" class="link-button" type="button">Blank bank template</button><button id="bank-sample" class="link-button" type="button">Sample bank CSV</button><button id="remove-bank" class="link-button" type="button" hidden>Remove bank evidence</button></div>
+            </div>
+          </div>
+          <div class="run-bar"><button type="submit" class="button primary" id="run">Run tie-out <span aria-hidden="true">→</span></button><button type="button" class="button secondary" id="clear">Clear workspace</button><span class="muted">UTF-8 CSV · Up to 10 MiB and 50,000 data rows per file</span></div>
+        </form>
+        <p id="error" class="notice error" role="alert" hidden></p>
+        <p id="progress" class="sr-only" role="status" aria-live="polite"></p>
+        <section id="results" class="results" aria-labelledby="results-title" hidden>
+          <div class="section-head"><div><p class="eyebrow">RECONCILIATION WORKPAPER</p><h2 id="results-title" tabindex="-1">Payout review</h2></div></div>
+          <p id="results-mode" class="section-intro"></p>
+          <dl id="metrics" class="metrics"></dl>
+          <div class="export-bar">
+            <button type="button" class="button primary" id="summary-export">Download payout review</button>
+            <button type="button" class="button secondary" id="category-export">Download category totals</button>
+            <button type="button" class="button secondary" id="worksheet-export">Download bank worksheet</button>
+          </div>
+          <p class="small muted">CSV exports include payout IDs. The review also includes any bank references you entered. The bank worksheet pre-fills IDs, currencies and Stripe totals for reference; enter actual posted amounts from the statement.</p>
+          <p class="small muted">Difference = bank deposit minus Stripe net. A dash means no comparison is available. Stripe’s effective date comes from the report; use the bank date for the actual posting.</p>
+          <div class="table-scroll" role="region" tabindex="0" aria-label="Payout review table">
+            <table><thead><tr><th scope="col">Payout ID / status</th><th scope="col">Stripe date</th><th scope="col" class="numeric">Stripe gross</th><th scope="col" class="numeric">Stripe fee</th><th scope="col" class="numeric">Stripe net</th><th scope="col">Bank date</th><th scope="col" class="numeric">Bank deposit</th><th scope="col" class="numeric">Difference</th><th scope="col">Categories</th></tr></thead><tbody id="payout-rows"></tbody></table>
+          </div>
+          <div id="pagination" class="pagination" hidden><button type="button" class="button secondary" id="previous">Previous</button><p id="page-summary" aria-live="polite"></p><button type="button" class="button secondary" id="next">Next</button></div>
+          <section id="breakdown" class="breakdown" aria-labelledby="breakdown-title" hidden>
+            <h3 id="breakdown-title" tabindex="-1">Category breakdown</h3>
+            <p id="breakdown-note" class="small muted"></p>
+            <div class="table-scroll" role="region" tabindex="0" aria-label="Selected payout category table">
+              <table><thead><tr><th scope="col">Reporting category</th><th scope="col" class="numeric">Rows</th><th scope="col" class="numeric">Gross</th><th scope="col" class="numeric">Fee</th><th scope="col" class="numeric">Net</th></tr></thead><tbody id="category-rows"></tbody></table>
+            </div>
+          </section>
+        </section>
+      </section>
+    </div>
+
+    <section id="guide" class="shell guide" aria-labelledby="guide-title">
+      <p class="eyebrow">EXPORT GUIDE</p>
+      <h2 id="guide-title">Get the right two files.</h2>
+      <div class="guide-grid">
+        <article><h3>1. Export Stripe settlement activity</h3><p>In Stripe, open <strong>Reports → Payout reconciliation</strong>. Select the period when the payouts affect your Stripe balance, then download <strong>Itemized</strong> from the entire <strong>Payout reconciliation</strong> section (not one category).</p><p>Required headers from <a href="https://docs.stripe.com/reports/payout-reconciliation#itemized-payout-reconciliation">Stripe’s itemized payout reconciliation schema</a>:</p><ul class="columns"><li><code>automatic_payout_id</code></li><li><code>automatic_payout_effective_at</code></li><li><code>balance_transaction_id</code></li><li><code>reporting_category</code></li><li><code>currency</code></li><li><code>gross</code></li><li><code>fee</code></li><li><code>net</code></li></ul></article>
+        <article><h3>2. Record deposits from the statement</h3><p>Use the bank worksheet from a Stripe-only run, or the blank template above. Confirm the payout ID using Stripe payout details and your statement. Enter the bank’s posted date and amount independently. Keep blank worksheet rows for deposits that have yet to post.</p><p>Required headers (plus optional <code>reference</code>):</p><ul class="columns"><li><code>payout_id</code></li><li><code>bank_date</code></li><li><code>currency</code></li><li><code>amount</code></li></ul><p>Use <code>YYYY-MM-DD</code> for the bank date and plain amounts such as <code>217.15</code> in major units (dollars for USD, yen for JPY). Use a decimal point, up to 6 digits after it, and no symbols or separators. Header order and case are flexible; extra columns are ignored.</p></article>
+      </div>
+      <div class="scope"><h3>What a tie-out means here</h3><p><strong>Tied out</strong> means the deposit you assigned to a payout ID equals the sum of that ID’s Stripe net rows in the same currency. Dates aren’t used to match records. Don’t reuse a bank deposit across payouts. Date gaps, incomplete report exports, or misassigned deposits still need review.</p><p>Use one Stripe account and its corresponding bank evidence per run. This tool is for automatic, one-deposit payouts. It doesn’t handle manual, instant or failed payouts, split deposits, or bank-side currency conversion. It doesn’t post journal entries or reconcile the full Stripe balance.</p></div>
+    </section>
+  </main>
+  <footer class="shell footer"><a class="brand" href="../">Small Ops Bench</a><span>Independent tool. Not affiliated with Stripe.</span></footer>
+</body>
+</html>

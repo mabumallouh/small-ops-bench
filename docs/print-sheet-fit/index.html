@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="description" content="Plan a rectangular sticker, label or card run. Compare two print-sheet grids, account for bleed and gutters, and download a stock and quote estimate.">
+  <link rel="canonical" href="https://mabumallouh.github.io/small-ops-bench/print-sheet-fit/">
+  <title>Print Sheet Fit — sheet yield and quote calculator | Small Ops Bench</title>
+  <link rel="stylesheet" href="sheet.css">
+  <script type="module" src="sheet.mjs"></script>
+</head>
+<body>
+  <a class="skip" href="#planner">Skip to calculator</a>
+  <header class="masthead">
+    <div class="wrap">
+      <div class="topline"><a href="../">Small Ops Bench</a><a href="#method">How the math works</a></div>
+      <div class="hero">
+        <div>
+          <p class="kicker">Short-run print planning</p>
+          <h1>Print Sheet Fit<span>.</span></h1>
+          <p class="lede">See how many stickers, labels or cards fit on a sheet. Compare both grid directions, then turn the winning layout into a stock count and quote.</p>
+        </div>
+        <div class="hero-art" aria-hidden="true"><div class="art-sheet"><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+      </div>
+    </div>
+  </header>
+  <main class="wrap" id="planner" tabindex="-1">
+    <div class="planner-head">
+      <div><p class="kicker">The calculator</p><h2>Plan a print run</h2></div>
+      <button type="button" class="subtle" id="example" disabled>Reset to example</button>
+    </div>
+    <noscript><p class="error">Enable JavaScript to calculate layouts and download job summaries in this browser.</p></noscript>
+    <div class="workspace">
+      <form id="job" autocomplete="off" novalidate>
+        <fieldset>
+          <legend><span>01</span> Parent sheet</legend>
+          <div class="fields">
+            <label>Units<select id="unit" name="unit"><option value="in">Inches (in)</option><option value="mm">Millimetres (mm)</option></select></label>
+            <label>Stock size<select id="stock" name="stock"><option value="letter">US Letter</option><option value="legal">US Legal</option><option value="tabloid">Tabloid</option><option value="a4">A4</option><option value="a3">A3</option><option value="12x18">12 × 18 in</option><option value="13x19">13 × 19 in</option><option value="custom">Custom</option></select></label>
+            <label>Sheet width <span class="unit">(in)</span><input id="sheetW" name="sheetW" type="number" step="any" inputmode="decimal" required value="8.5"></label>
+            <label>Sheet height <span class="unit">(in)</span><input id="sheetH" name="sheetH" type="number" step="any" inputmode="decimal" required value="11"></label>
+          </div>
+          <p class="field-note">Measure margins from the sheet edge to the usable area. Include any space you need for marks or finishing.</p>
+          <div class="fields four">
+            <label>Top <span class="unit">(in)</span><input id="top" name="top" type="number" step="any" inputmode="decimal" required value="0.25" aria-label="Top margin in inches"></label>
+            <label>Right <span class="unit">(in)</span><input id="right" name="right" type="number" step="any" inputmode="decimal" required value="0.25" aria-label="Right margin in inches"></label>
+            <label>Bottom <span class="unit">(in)</span><input id="bottom" name="bottom" type="number" step="any" inputmode="decimal" required value="0.25" aria-label="Bottom margin in inches"></label>
+            <label>Left <span class="unit">(in)</span><input id="left" name="left" type="number" step="any" inputmode="decimal" required value="0.25" aria-label="Left margin in inches"></label>
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend><span>02</span> Finished piece</legend>
+          <div class="fields">
+            <label>Trim width <span class="unit">(in)</span><input id="trimW" name="trimW" type="number" step="any" inputmode="decimal" required value="3.5"></label>
+            <label>Trim height <span class="unit">(in)</span><input id="trimH" name="trimH" type="number" step="any" inputmode="decimal" required value="2"></label>
+            <label>Bleed per edge <span class="unit">(in)</span><input id="bleed" name="bleed" type="number" step="any" inputmode="decimal" required value="0.125"></label>
+            <label>Piece direction<select id="direction" name="direction"><option value="best">Best grid</option><option value="normal">As entered</option><option value="rotated">Rotated 90°</option></select></label>
+            <label>Horizontal gutter <span class="unit">(in)</span><input id="gapX" name="gapX" type="number" step="any" inputmode="decimal" required value="0.125" aria-describedby="gutter-note"></label>
+            <label>Vertical gutter <span class="unit">(in)</span><input id="gapY" name="gapY" type="number" step="any" inputmode="decimal" required value="0.125" aria-describedby="gutter-note"></label>
+          </div>
+          <p class="field-note" id="gutter-note">Bleed extends past the trim on all four edges. Gutters are clear space <strong>between bleed edges</strong>, not between trim lines.</p>
+        </fieldset>
+        <fieldset>
+          <legend><span>03</span> Run &amp; quote</legend>
+          <div class="fields">
+            <label>Pieces ordered<input id="quantity" name="quantity" type="number" min="1" max="1000000" step="1" inputmode="numeric" required value="250"></label>
+            <label>Extra stock sheets<input id="extra" name="extra" type="number" min="0" max="1000000" step="1" inputmode="numeric" required value="3" aria-describedby="extra-note"></label>
+            <label>Cost per stock sheet<input id="rate" name="rate" type="number" min="0" max="100000" step="0.01" inputmode="decimal" required value="0.42"></label>
+            <label>Currency<select id="currency" name="currency"><option>USD</option><option>CAD</option><option>EUR</option><option>GBP</option><option>AUD</option></select></label>
+            <label>Other job costs<input id="other" name="other" type="number" min="0" max="100000" step="0.01" inputmode="decimal" required value="18.00" aria-describedby="other-note"></label>
+            <label>Markup (%)<input id="markup" name="markup" type="number" min="0" max="1000" step="0.01" inputmode="decimal" required value="30"></label>
+          </div>
+          <p class="field-note" id="extra-note">Extra stock is charged as setup/spoilage allowance and adds no sellable pieces.</p>
+          <p class="field-note" id="other-note">Put ink, labor, finishing or fees in other job costs. Markup is applied to cost; tax and shipping are excluded unless you enter them.</p>
+        </fieldset>
+      </form>
+
+      <section class="results" aria-labelledby="result-heading">
+        <div class="results-head"><p class="kicker">Live estimate</p><h2 id="result-heading">Layout &amp; stock</h2></div>
+        <p id="status" class="status" role="status" aria-atomic="true"></p>
+        <div id="layout-result" hidden>
+          <dl class="highlights">
+            <div><dt>Pieces / sheet</dt><dd id="yield">—</dd></div>
+            <div><dt>Stock sheets</dt><dd id="stock-count">—</dd></div>
+            <div><dt>Quote estimate</dt><dd id="quote-total">—</dd></div>
+          </dl>
+          <figure>
+            <div class="preview" id="preview"></div>
+            <figcaption id="preview-caption"></figcaption>
+          </figure>
+          <ul class="key" aria-label="Preview legend"><li><span class="usable"></span> Usable area</li><li><span class="bleed"></span> Bleed extent</li><li><span class="trim"></span> Finished trim</li></ul>
+          <table>
+            <caption>Grid comparison</caption>
+            <thead><tr><th scope="col">Piece direction</th><th scope="col">Across × down</th><th scope="col">Per sheet</th></tr></thead>
+            <tbody><tr id="normal-row"><th scope="row">As entered <span class="selected" hidden>Used</span></th><td></td><td></td></tr><tr id="rotated-row"><th scope="row">Rotated 90° <span class="selected" hidden>Used</span></th><td></td><td></td></tr></tbody>
+          </table>
+          <dl class="details" id="layout-details"></dl>
+          <dl class="details quote-details" id="quote-details" hidden></dl>
+          <div class="export"><button type="button" id="download" disabled>Download job summary <span aria-hidden="true">↓</span></button><span>Plain text · planning estimate</span></div>
+        </div>
+      </section>
+    </div>
+    <section class="method" id="method" aria-labelledby="method-heading">
+      <p class="kicker">From measurements to estimate</p><h2 id="method-heading">How the math works</h2>
+      <div class="method-grid">
+        <div><h3>01 / Find the usable rectangle</h3><p>Subtract left and right margins from sheet width, and top and bottom from height. The first piece starts at the top-left of this box; any remaining space sits at the right and bottom.</p></div>
+        <div><h3>02 / Compare the two grids</h3><p>Add twice the bleed to each trim dimension. For each axis, take the whole-number part of <code>(usable + gutter) ÷ (piece with bleed + gutter)</code>. Multiply across by down. Best grid uses the higher count; ties use the entered direction.</p></div>
+        <div><h3>03 / Price the stock and work</h3><p>Round ordered pieces ÷ yield up to a whole production sheet, then add extra stock. Multiply stock sheets by the sheet cost, add other job costs, and apply the markup once to that total.</p></div>
+      </div>
+      <p class="scope"><strong>Scope:</strong> One rectangle size, one direction per sheet, rectangular usable area. The calculator doesn’t mix rotations, nest shapes, align to pre-cut stock or generate artwork or machine files. Registration zones may be nonrectangular; use a rectangle you have confirmed fits inside the usable zone. If rotation matters for grain or artwork, choose a fixed piece direction.</p>
+    </section>
+  </main>
+  <footer class="wrap footer"><a href="../">Small Ops Bench</a><span>Runs in your browser. No uploads or accounts.</span></footer>
+</body>
+</html>
