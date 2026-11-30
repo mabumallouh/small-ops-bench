@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="description" content="A simple daily work pad. Capture follow-ups, carry unfinished work forward, and copy a daily handoff.">
+  <title>Day Pad · Staif Labs</title>
+  <link rel="stylesheet" href="desk.css">
+  <script type="module" src="day.mjs"></script>
+</head>
+<body>
+  <header class="top wrap"><a class="brand" href="./"><span>SL</span> Staif Labs</a><nav aria-label="Desk tools"><a aria-current="page" href="./">Day Pad</a><a href="paste/">Clean Paste</a></nav></header>
+  <main class="wrap">
+    <section class="hero"><p class="eyebrow" id="date">YOUR WORKDAY</p><h1>Day Pad</h1><p>Give the loose ends somewhere to go. Capture a follow-up now, bring it back when you need it, and copy a clean handoff at the end of the day.</p></section>
+    <section class="panel" aria-labelledby="capture-title"><h2 id="capture-title">Quick capture</h2>
+      <form id="capture"><div class="capture"><label>Next action<input id="task" maxlength="350" autocomplete="off" placeholder="Send Alex the updated quote" required></label><label>Show on <span>(optional)</span><input id="when" type="date"></label><button>Add next action</button></div></form>
+      <p class="muted">Leave the date blank for today. Open items stay on the list until you finish them or move them to a later date.</p>
+      <p id="status" role="status" aria-live="polite"></p>
+    </section>
+    <div class="board">
+      <section class="panel lane" aria-labelledby="today-title"><div class="lane-head"><h2 id="today-title">Today</h2><span class="count" id="today-count">0</span></div><ul id="today-list"></ul></section>
+      <section class="panel lane" aria-labelledby="later-title"><div class="lane-head"><h2 id="later-title">Later</h2><span class="count" id="later-count">0</span></div><ul id="later-list"></ul></section>
+      <section class="panel lane" aria-labelledby="done-title"><div class="lane-head"><h2 id="done-title">Done today</h2><span class="count" id="done-count">0</span></div><ul id="done-list"></ul></section>
+    </div>
+    <section class="panel handoff" aria-labelledby="handoff-title"><div><h2 id="handoff-title">Take it with you</h2><p class="muted">Copy a quick update, or save a backup you can reopen in another browser. This pad saves only in this browser.</p></div><div class="actions"><button id="copy" class="secondary">Copy daily handoff</button><button id="backup" class="secondary">Export backup</button><button id="restore" class="secondary">Import backup</button><input id="file" type="file" accept=".json,application/json" hidden></div>
+      <label id="manual-wrap" hidden>Daily handoff<textarea id="manual" rows="6" readonly></textarea></label>
+      <details><summary>Manage completed history</summary><p class="muted">Export a backup first if you want to keep a copy.</p><button id="prune" class="secondary" type="button">Clear completed items from earlier days</button></details>
+    </section>
+    <noscript><p>Day Pad needs JavaScript to save tasks on this device.</p></noscript>
+  </main>
+  <footer class="wrap foot">Staif Labs <span>Private to your browser · No account</span></footer>
+</body>
+</html>

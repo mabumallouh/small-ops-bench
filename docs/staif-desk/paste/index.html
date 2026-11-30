@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="description" content="Clean up copied text and turn spreadsheet cells into Markdown or CSV, directly in your browser.">
+  <title>Clean Paste · Staif Labs</title>
+  <link rel="stylesheet" href="../desk.css">
+  <script type="module" src="../paste.mjs"></script>
+</head>
+<body>
+  <header class="top wrap"><a class="brand" href="../"><span>SL</span> Staif Labs</a><nav aria-label="Desk tools"><a href="../">Day Pad</a><a aria-current="page" href="./">Clean Paste</a></nav></header>
+  <main class="wrap">
+    <section class="hero"><p class="eyebrow">COPY, CLEAN, GET ON WITH IT</p><h1>Clean Paste</h1><p>Clean up a list, remove common Markdown formatting before pasting into email, or turn copied spreadsheet cells into a table.</p></section>
+    <section class="panel" aria-labelledby="workspace-title"><div class="lane-head"><h2 id="workspace-title">Paste something messy</h2><button class="secondary" id="example">Load example</button></div>
+      <form id="clean"><div class="actions options"><label>Action<select id="mode"><option value="email">Common Markdown → plain email text</option><option value="lines">Trim and remove duplicate lines</option><option value="markdown">Spreadsheet cells → Markdown table</option><option value="csv">Spreadsheet cells → CSV</option></select></label></div>
+      <p class="muted" id="hint"></p><div class="editors"><label>Input<textarea id="source" rows="12" autocomplete="off" spellcheck="false" required></textarea></label><label>Result<textarea id="result" rows="12" readonly spellcheck="false"></textarea></label></div>
+      <div class="actions"><button type="submit">Clean text</button><button class="secondary" id="copy-paste" type="button" disabled>Copy result</button><button class="secondary" id="clear" type="button">Clear</button><span class="muted">Ctrl+Enter / Command+Enter</span></div></form>
+      <p id="paste-status" role="status" aria-live="polite"></p>
+    </section>
+    <noscript><p>Clean Paste needs JavaScript to process text on this device.</p></noscript>
+  </main>
+  <footer class="wrap foot">Staif Labs <span>Only reads what you paste · Nothing saved</span></footer>
+</body>
+</html>
